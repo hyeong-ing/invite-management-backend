@@ -32,7 +32,7 @@
 <br/>
 
 
-### 🔶 프로젝트 설명
+### 🔶 프로젝트 구조
 
 <br/>
 
@@ -42,113 +42,77 @@
 
 </p>
 
+<br/><br/>
+
+### 🔶 프로젝트 설명
+
++ 메인 화면
+ 
+<img width="1512" height="987" alt="1  메인화면" src="https://github.com/user-attachments/assets/3b1e55c0-2989-4e7d-9a8c-1d129844eda0" />
+
+가장 왼쪽 버튼은 초대코드 페이지로 향합니다. 가운데 버튼은 고객 관리 페이지로 향합니다. 오른쪽 버튼은 관리자 관리 페이지로 향합니다.
+
 <br/>
 
-+ 사용자는 초대코드를 입력해 고객 등급별 안내 페이지로 이동합니다.
-+ 관리자는 Keycloak 로그인을 통해 인증을 진행하고 JWT를 포함해 백엔드 API를 호출합니다.
-+ 초대코드 확인은 로그인 없이 사용할 수 있습니다. 고객 관리와 관리자 권한 관리 API는 Spring Security로 JWT와 권한을 검증합니다.
-+ 고객·관리자·권한 데이터는 MySQL에 저장하고 고객 검색 데이터는 Elasticsearch에 저장해 검색 기능에 활용합니다.
-+ MySQL과 Elasticsearch·Keycloak 사이의 데이터 변경은 Outbox를 통해 별도로 반영하고 실패한 작업은 재시도하도록 구성했습니다.
++ 관리자 로그인 화면
 
+<img width="1512" height="987" alt="2  관리자 로그인" src="https://github.com/user-attachments/assets/2efaa4fd-ec5a-4500-b5d8-7c728df3617a" />
+
+Keycloak을 통해 로그인을 진행합니다.
+
+<img width="1512" height="987" alt="3  최고관리자" src="https://github.com/user-attachments/assets/9cf30441-34e5-486a-8d21-c4707dd39ee4" />
+
+관리자는 최고관리자와 일반관리자로 나뉩니다. 최고관리자는 모든 권한이 자동적으로 부여됩니다. <br/>
+그래서 고객과 관리자를 자유롭게 관리할 수 있습니다. 하지만 일반관리자는 부여된 권한에 맞춰 고객을 관리할 수 있습니다.
+
+<img width="1512" height="987" alt="4  관리자 추가" src="https://github.com/user-attachments/assets/ec68a3f5-a509-4f25-a1d3-e862ed1f8d41" />
+
+admin12 일반 관리자를 추가합니다.
+
+<br/>
+
++ 일반관리자 (모든 권한)
+
+<img width="1512" height="987" alt="5  일반관리자" src="https://github.com/user-attachments/assets/940a9db6-3bb0-4404-b5b9-f3714f081451" />
+
+현재 일반관리자는 모든 권한을 가지고 있습니다.
+
+<img width="1512" height="987" alt="6  고객 추가" src="https://github.com/user-attachments/assets/a1a0bf76-1c4c-4f7c-9d47-1da5eaaa7227" />
+
+그렇기에 고객을 추가할 수 있습니다.
+
+<img width="1512" height="987" alt="검색" src="https://github.com/user-attachments/assets/7435024b-bebe-4182-bd5e-223077578b7d" />
+<img width="1512" height="987" alt="검색결과" src="https://github.com/user-attachments/assets/72405ebc-e6ad-4cf5-942d-d64e71bfbc4b" />
+
+또한 검색을 이용할 수 있습니다. Elasticsearch로 초성 검색을 구현했습니다.
+
+<br/>
+
++ 일반관리자 권한 변경
+
+<img width="1512" height="987" alt="8  권한 변경" src="https://github.com/user-attachments/assets/308e5379-3d60-4f89-8d35-5c875542067c" />
+
+일반관리자의 권한이 변경되어 검색과 삭제만 가능합니다.
+
+<img width="1512" height="987" alt="9  권한 없음" src="https://github.com/user-attachments/assets/7ceebe92-9b2f-4097-a9c6-6d7c42655850" />
+
+권한이 없는 추가 버튼을 누르면 해당 알림이 뜹니다.
 
 <br/><br/> 
 
 ### 🔶 기술 스택 & 라이브러리
 + 백엔드 : Java 17, Spring Boot 3.5.6
++ 프론트엔드 : JavaScript, React 19, Vite
 + 데이터베이스 : MySQL, Spring Data JPA
-+ 검색 엔진 : Elasticsearch, Spring Data Elasticsearch
-+ 보안 : Spring Security, OAuth2 Resource Server, JWT, Keycloak
-+ 관리자 계정 연동 : Keycloak Admin Client
-+ 데이터 동기화 : Transactional Outbox, Spring Scheduling
++ 검색 : Elasticsearch
++ 보안 : Spring Security, Keycloak
 + 실행 환경 : Docker
++ 라우팅 : React Router
++ 서버 상태 관리 : TanStack Query
++ 테이블 관리 : TanStack Table
++ 알림 UI : React Toastify, SweetAlert2
   
 <br/><br/>
-
-### 🔶 프로젝트 목표
-+ DB에 저장된 초대코드를 조회하고 해당 고객 등급별 안내 페이지로 이동하는 흐름 구현하기.
-+ MySQL과 JPA로 고객, 관리자, 권한 데이터를 관리하는 실제 DB 기반 프로젝트 경험하기.
-+ Elasticsearch를 활용한 고객 검색 기능 구현하기.
-+ Keycloak과 Spring Security를 활용한 로그인/로그아웃 및 권한 기반 접근 제어 경험하기.
-+ 서로 다른 시스템의 데이터 변경 과정에서 발생할 수 있는 불일치를 이해하고 복구 구조 구현하기.
-+ Docker를 사용해 Keycloak, Elasticsearch 같은 외부 시스템을 실행하고 백엔드와 연동하는 흐름 이해하기.
-
-<br/><br/>
-
-### 🔶 핵심 로직
-
-1) Elasticsearch 기반 고객 검색 및 초성 검색 <br/>
-고객명, 등급, 연락처, 초대코드, 메모를 검색할 수 있도록 Elasticsearch를 사용했습니다.
-
-+ name, note는 한글 검색을 고려해 analyzer를 적용했습니다.
-+ 고객 이름에서 초성을 추출해 nameChosung 필드에 저장했습니다.
-+ 예를 들어 홍길동은 ㅎㄱㄷ으로 저장되어 초성 검색이 가능합니다.
-+ 삭제된 고객은 검색 결과에 포함되지 않도록 처리했습니다.
-
-```java
-if (c >= '가' && c <= '힣') {
-    int uniVal = c - 0xAC00;
-    int choIdx = uniVal / 588;
-    sb.append(cho[choIdx]);
-}
-```
-
-
-<br/><br/>
-
-----
-
-5) JWT 인증 정보와 DB 권한을 결합한 권한 제어 <br/>
-Keycloak에서 발급받은 JWT를 Spring Security Resource Server가 검증하고 <br/>
-DB에 저장된 관리자 권한을 함께 읽어 API 접근 권한을 제어했습니다.
-
-+ JWT의 sub 값으로 MySQL에 연결된 관리자를 조회합니다.
-+ 관리자 상태가 ACTIVE가 아니면 인증을 거부합니다.
-+ DB에 저장된 관리자 역할과 권한을 Spring Security의 Authority로 변환합니다.
-+ Controller에서는 @PreAuthorize를 사용해 API별 접근 권한을 분리했습니다.
-+ 이를 통해 Keycloak은 로그인 인증을 담당하고 서비스의 역할 및 세부 권한은 MySQL을 기준으로 관리하도록 분리했습니다.
-
-```java
-String keycloakId = jwt.getSubject();
-
-Admin admin = keycloakId == null ? null
-        : adminRepository.findByKeycloakId(keycloakId).orElse(null);
-
-if (admin == null || admin.getState() != Admin.State.ACTIVE) {
-    throw new OAuth2AuthenticationException(
-            new OAuth2Error("invalid_token"),
-            "활성 관리자 계정이 아닙니다."
-    );
-}
-```
-<br/><br/>
-
-----
-
-6) Outbox 기반 외부 시스템 동기화
-
-MySQL에 저장된 데이터 변경을 Elasticsearch와 Keycloak에도 반영하기 위해 Transactional Outbox 패턴을 적용했습니다.
-
-+ 고객 또는 관리자 데이터 변경 시 Outbox 작업을 같은 MySQL 트랜잭션에 저장합니다.
-+ Spring Scheduler가 대기 중인 작업을 조회해 외부 시스템에 반영합니다.
-+ 작업이 실패하면 일정 시간 후 재시도하고 재시도 한도를 초과하면 FAILED 상태로 관리합니다.
-+ 메시지 브로커나 CDC 없이 MySQL과 Spring Boot만으로 동기화 구조를 구현했습니다.
-
-```java
-고객 / 관리자 데이터 변경
-          ↓
-MySQL 데이터 + Outbox 저장
-          ↓
-     Spring Scheduler
-          ↓
- Elasticsearch / Keycloak
-          ↓
-    성공 또는 재시도
-```
-
-외부 시스템 반영을 별도 작업으로 처리해 장애가 발생하더라도 MySQL에 기록된 변경 작업을 추적할 수 있도록 했습니다
-
-<br/><br/><br/>
-
 
 ### 🔶 문제 해결
 
